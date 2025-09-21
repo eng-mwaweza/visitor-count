@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visitor Counter</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Karibu kwenye ukurasa wetu!</h1>
+    <p>Watu waliotembelea LEO: {{ total_today }}</p>
+    <p>Jumla ya watu waliowahi kutembelea: {{ total_all }}</p>
+
+    <h2>Visitors kwa Siku (Last 7 Days)</h2>
+    <canvas id="visitorsChart" width="400" height="200"></canvas>
+
+    <script>
+        const ctx = document.getElementById('visitorsChart').getContext('2d');
+        const visitorsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ labels|safe }},
+                datasets: [{
+                    label: 'Visitors per Day',
+                    data: {{ data|safe }},
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        precision: 0
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
