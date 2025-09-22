@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: visitor-counter
+    env: python
+    plan: free
+    branch: main
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py migrate
+    startCommand: gunicorn visitorcounter.wsgi
